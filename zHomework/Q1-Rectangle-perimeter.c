@@ -1,8 +1,7 @@
 //                                                   Question 1 : Perimeter of a Rectangle
 
-// Write a Function 
-// Convert all the lowercase vowels to uppercase
-// print the string
+// Input Length and Breadth from user
+// Calculate and Print the perimeter of the rectangle
 
 
 
