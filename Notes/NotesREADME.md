@@ -412,8 +412,8 @@ condition ? work if true : work if false;
 
 ## INCREMENT OPERATORS : 
 
-- `i++` is for use, then increase (pre-increment)
-- `++i` is for increase, then use (post-increment)
+- `i++` is for use, then increase (post-increment)
+- `++i` is for increase, then use (pre-increment)
 
 ---
 
@@ -673,7 +673,7 @@ ptr++;                           -> 2000 becomes 2001
 ## MULTIDIMENSIONAL ARRAY:
 
 ```c
-int arr[][] = {{1, 2},{3, 4}};                2D array
+int arr[2][2] = {{1, 2},{3, 4}};                2D array
 ```
 
 - Here, the number of brackets signify numbers of arrays 
@@ -1029,7 +1029,7 @@ FILE *fptr           (we can certainly use any other name for pointer such as *p
     5. "a": open to append
   - -> If its a r or rb file, but there exists no such file of that name, then pointer will store null
   - -> If its a w or wb file, but there exists no such file of that name, then pointer will create a file
-  - -> If its a r or rb file, and there exists a file of that name, then the content inside it will be deleted and will be overwritten
+  - -> If its a w or wb file, and there exists a file of that name, then the content inside it will be deleted and will be overwritten
   - -> If you want to add more to a file instead of overwriting, we use "a" for append to write further
     ```c
     FILE *fptr;
