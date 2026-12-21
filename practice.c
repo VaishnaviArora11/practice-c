@@ -26,7 +26,7 @@
 // we need to learn other languages for that
 
 //Data Types sizes : (in bytes)
-    // char or unsigned char              1
+    // char or unsigned char               1
     // Unsigned char                       1
     // int or signed int                   2
     // Unsigned int                        2
@@ -230,8 +230,8 @@
 // ++i is for increase, then use (post-increment)
 
 //DECREMENT OPERATORS :
-// i-- is for use, then increase (pre-decrement)
-// --i is for increase, then use (post-decrement)
+// i-- is for use, then decrease (pre-decrement)
+// --i is for decrease, then use (post-decrement)
 
 //DO WHILE :
 // executes at least once unlike the other two loops
@@ -302,7 +302,7 @@
 //          -> The variable inside the function's ()
 // A variable defined in a function, doesnt exist outside of the curly braces 
 // Function can only return one value
-// Changes in parameters in function dont change the values in the calling function (becuase copy of argument is passed in function )
+// Changes in parameters in function dont change the values in the calling function (because copy of argument is passed in function )
 
 //ARGUMENT VS PARAMETER 
 //                           ARGUMENT                                         PARAMETER
@@ -324,7 +324,7 @@
 // A variable that stores the memory address of another variable
 //         int age = 22;              value at address
 //         int *ptr = &age;           value at address storing address of the variable
-//         int age2 = *ptr;           this will use the address of the pointer to go to that address and assign the original variable's value to the new on
+//         int age2 = *ptr;           this will use the address of the pointer to go to that address and assign the original variable's value to the new one
 // Declaring Pointers :
 //   -> char *ptr
 //   -> float *ptr
@@ -336,10 +336,307 @@
 //       printf("%p", &age);          will print address of age
 //       printf("%p", ptr);           will print address of the variable stored in the pointer variable
 //       printf("%p", &ptr);          will print the address of pointer variable
+// here the values are called by reference: ie we pass the address of variable as an argument  
+// Use them whenever you have a situation to return more than one value like in Q37
 
 //POINTER TO POINTER :
 // A variable that stores the memory address of another pointer 
 //       int **pptr
+
+//ARRAYS:
+// Collections of similar data types stored at contiguous memory locations
+//       int arr[];
+//       char arr[];
+//       float arr[];
+// If a <data type> <array name>[<size>]; is input without the other values, then size of array is the number of empty spaces reserved
+//  with bytes of data that a data type stores
+//   Example:
+//       int arr[3];                 -> reserves 3 spaces with 4 bytes each
+// 0-based indexing
+// Input/Output:
+//       scanf("%d", &marks[0]);
+//       printf("%d", marks[0]);
+
+//INITIALISATION OF ARRAY:
+//       int arr[] = {3, 2, 1}
+//       int arr[3] = {3, 2, 1}
+
+//POINTER ARITHMETIC:
+// Pointer can be incremented or decremented 
+//       int age = 18;
+//       int *ptr = &age;
+//       ptr++;
+// here, the memory location changes to one ahead data type 
+// the value of the skipping depends on the data type ptr is of 
+// like if the ptr is integer, then the age which has been stored at lets say address: 2000, ptr++ will increase 4 bytes till its in 2004
+// if its char, then since char has size of 1, it will go to 2001; float will lead to 2008
+//       float price = 20.00
+//       int *ptr = &price;
+//       ptr++;                           -> 2000 becomes 2004
+//       char star = '*'
+//       int *ptr = &star;
+//       ptr++;                           -> 2000 becomes 2001
+// We can subtract one pointer from another: the answer will be the difference in the spaces in terms of boxes not bytes
+// We can compare two pointers
+
+//ARRAY IS A POINTER 
+
+//ARRAY AS A FUNCTION ARGUMENT:
+// As a function declaration:
+//       void printNumber(int arr[], int n);           size to not be mentioned in [], we have to pass a seperate int n for it
+//       void printfNumbers(int *arr, int n);          Passed as an array
+// As a function call:
+//       printNumbers(arr, n);
+
+//MULTIDIMENSIONAL ARRAY:
+//       int arr[][] = {{1, 2},{3, 4}};                2D array
+// Here, the number of brackets signify numbers of arrays 
+// Calling a value in an array is basically done through the matrix indexing; starting with 0 instead of 1
+//       arr[0][0]
+//       arr[0][1]
+//       arr[1][0]
+//       arr[1][1]
+
+//STRINGS:
+// A character array terminated by a null character that is \0
+// \0 is called a character terminator
+// If we add just characters, its a character array but when we add \0, it denotes that it was a string and all the characters was one word
+// There's no issue in being a char array except for the fact that strings have special properties associated, so \0 is recommended
+//       char name[] = {'V', 'A', 'I', 'S', 'H', 'N', 'A', 'V', 'I', '\0'};
+// We can also initialize a string like:
+//       char name[] = "VAISHNAVI";
+// string is contiguous in nature
+// it will be stored in memory like:
+//       H    |    E    |    L    |    L    |    O    |    \0    |
+//      2000     2001      2002      2003       2004      2005
+// To print strings: the loop's condition must be to run until it reaches the null character ie '\0'
+// We dont need to specify the length of the string as the string ends at null operator unlike arrays where we are unsure of 
+// Its Format Specifier is %s; using this, you wont have to print the characters one by one
+
+//SCANF IN STRINGS:
+// While using scanf, we dont use & with the string name as string is a char array, and array is a pointer 
+//       scanf("%s", name);
+// using %s, the compiler automatically understands the \0, we dont have to input it ourselves
+
+//DRAWBACK OF SCANF IN STRINGS:
+//   -> It cannot input multi-word strings with spaces
+// So, we use gets(str) for input, and puts(str) for output
+//   -> gets() is now considered unsafe and dangerous due to being easily hackable as there is no max input limit
+//   -> So, we use fgets(str, n, file) instead
+//   -> it inputs till n-1 characters, and for file, put stdin for now (standard input)
+// puts(str) automatically prints an empty line after the output, so no need for \n
+
+//STRING USING POINTERS:
+//       char *str = "Hello World";
+// It stores the string in the memory and the assigned address is stored in the char pointer 'str'
+//       char *str = "Hello";         is a pointer
+//       char str[] = "Hello";        is a string
+// The difference between a pointer and a string is:
+//   -> Pointers can be reinitialised, ie, they can be changed later at will
+//   -> String cannot be reinitialised once stored
+
+//MORE PROPERTIES OF STRING:
+// C has a string library called <string.h>
+//   -> strlen() is used to count length, excluding the null character
+//         -> to use this we either need to use %lu (unsigned long int)
+//         -> or we can assign the function's value to an integer variable
+//   -> srtcopy(newStr, oldStr) copies the old string into the new string
+//               char oldStr[] = "Hello";
+//               char newStr[] = "World";
+//               strcopy(newStr, oldStr);         output when printed newStr will be "Hello" 
+//         -> it actually uses pointers internally without explicitly declaring it 
+//   -> strcat(firstStr, secStr) joins/concatenates the two strings
+//         -> No space is added on its own
+//         -> Stored in first string
+//         -> Size of the firstStr should be greater then length of both or the incapacity will lead to error
+//         -> If we also dont specify the size of firstStr, it will show the same error 
+//   -> strcmp(firstStr, secStr) compares 2 strings and returns a value
+//         -> if 0 returned : both strings equal
+//         -> if +ve returned : firstStr > secondStr
+//         -> if -ve returned : firstStr < secondStr
+//         -> The value returned is the difference between the ASCII's of the two
+
+//SALTING:
+// Used in securing passwords by a company so this concept is used in hacking as well
+// What it does is:
+//   -> Lets say you set you password = 'test123' that company stores as a string
+//   -> Company has a default salt = 'abc'
+//   -> Now, the company will add this salt to a random place in your password
+//   -> That way, a hacker will never be able to access your password as it wont know what the salt is 
+
+//STRUCTURES:
+// A collection of values of different data types like:
+//   -> int
+//   -> char
+//   -> float
+//   -> string
+// For example :
+//   Storing a student's data together at a place: name (char), class(int), cgpa(float)
+//       struct student{
+//          char name[100];
+//          int rollNo;
+//          float cgpa;
+//       };
+// Remember the semicolon after this 
+// It is a user-defined data type
+// To use it:
+//       struct student s1;
+//       s1.cgpa = 9.5;
+// Here, we cant use s1.name as its an array that is immutable (unless its a pointer)
+//   So, what we'll do instead is :
+//       strcpy(s1.name, "Vaishnavi");
+// Now, lets see how its stored in the memory:
+//   -> name[100] : 2010
+//   -> roll : 2110
+//   -> cgpa : 2114
+
+//ARRAY OF STRUCTURES:
+//       struct student ECE[100];
+//       struct student IT[100]
+// To access it:
+//       IT[0].roll = 32
+//       IT[0].cgpa = 9.75
+// or simply, we can also store them like this:
+//         struct student{
+//             int roll;
+//             float cgpa;
+//             char name[100];
+//         };
+//         int main(){
+//             struct student s1 = {36, 9.9, "Vaishnavi"};
+//             printf("%d", s1.roll);
+//         }
+// We can also use pointers to point to the whole value of a structure 
+//        struct student *ptr = &s1;
+//        printf("%d", (*ptr));                 points to the whole array s1
+//        printf("%d", (*ptr).roll);            points to only the roll no of s1
+// Or, instead of typing this whole thing, we can simply write:
+//        printf("%d", ptr->roll);              this is called arraw operator
+
+//PASSING STRUCTURE TO FUNCTION:
+// We can pasas Structures in functions as well
+//        void printInfo(struct student s1);
+// In a function, they are called by value 
+//   that means, it creates a different copy for a different argument 
+//   so at the same time 2 different structures will exist, both of which will be called s1
+//   therefore any changes in the function, wont change the original structure
+
+//TYPEDEF KEYWORD
+// We use this to create an alias for any data type
+// Mainly used for structues as other data types are already small enough
+// We write it like:
+//         typedef struct ComputerEngineeringStudent{
+//             int roll;
+//             float cgpa;
+//             char name[100];
+//         } coe;
+// To access it after this, we simply type:
+//        coe s1;
+// Instead of: 
+//        struct ComputerScienceEngineering s1;
+
+//FILE I/O
+// Theres two types of memories in our computer: Volatile and Non-Volatile Memory
+//   -> Volatile:
+//        -> Stored in RAM (Random Access Memory)
+//        -> Gets Deleted as soon as battery gets discharged
+//   -> Non-Volatile:
+//        -> Stored in Hard Disk 
+//        -> Saved permanently/until it is deleted by the user
+// The data is transfered between the volatile and Non-Volatile memory frequently
+// Our Program is part of Volatile memory, while files stored in the computer are a part of Non-Volatile memory
+//   Therefore, we can access the files stored in computer in our programs to access and or make changed in the file
+
+//FILE:
+// It is a container in a storage device to store data
+// Operations we can do on a file:
+//   -> Create 
+//   -> Open
+//   -> Close
+//   -> Read
+//   -> Write
+// Types of Files:
+//   -> Textual Files
+//        -> Textual data
+//        -> .txt, .c
+//   -> Binary Files
+//        -> Binary data
+//        -> .exe, .jpg, .mp3
+// We can access a file using File Pointer 
+
+//FILE POINTER:
+// FILE is a hidden structure that needs to be created for opening a file 
+// a FILE ptr that points to this structure and is used to access the file 
+//   FILE *fptr           (we can certainly use any other name for pointer such as *ptr, *p, *fp, etc)
+//   -> To Open a File
+//       -> Here, filename is for example text.txt
+//       -> Mode is 
+//            1. "r": read only
+//            2. "rb": read in binary
+//            3. "w": write
+//            4. "wb": write in binary
+//            5. "a": open to append
+//       -> If its a r or rb file, but there exists no such file of that name, then pointer will store null
+//       -> If its a w or wb file, but there exists no such file of that name, then pointer will create a file
+//       -> If its a r or rb file, and there exists a file of that name, then the content inside it will be deleted and will be overwritten
+//       -> If you want to add more to a file instead of overwriting, we use "a" for append to write further
+//                      FILE *fptr;
+//                      fptr = fopen ("filename", mode);
+//   -> To Close a File
+//       -> Here, filename is for example text.txt
+//       -> Mode is "r": read only
+//                      fclose(fptr); 
+// BEST PRACTICE: To check a file's existence before opening it to read
+//   -> To Read a File
+//                      char ch;
+//                      fscanf(fptr, "%c", &ch);
+//                      printf(" %c", ch);                 output: A
+//                      fscanf(fptr, "%c", &ch);
+//                      printf(" %c", ch);                 output: p
+//                      fscanf(fptr, "%c", &ch);
+//                      printf(" %c", ch);                 output: p
+//                      fscanf(fptr, "%c", &ch);
+//                      printf(" %c", ch);                 output: l
+//                      fscanf(fptr, "%c", &ch);
+//                      printf(" %c", ch);                 output: e
+//   -> To Write in a File
+//                      char ch;                           existing file: apple
+//                      printf(fptr, " %c",'M');
+//                      printf(fptr, " %c",'A');
+//                      printf(fptr, " %c",'N');
+//                      printf(fptr, " %c",'G');
+//                      printf(fptr, " %c",'O');           output: MANGO
+//   -> To Read and Write a char
+//                      fgetc(fptr);          read mode 
+//                      fputc('A', fptr)      write mode
+//  EOF is End of file that is returned by fgetc to show that the file has ended 
+
+//DYNAMIC MEMORY ALLOCATION:
+// It is a way to allocate memory to a data structure during the runtime
+// There are two types of runtime:
+//   -> Compile Time 
+//   -> Run Time 
+// We need some functions to allocate and free memory dynamically
+
+//FUNCTIONS FOR DATA MEMORY ALLOCATION
+//   -> malloc() :
+//       -> memory allocation
+//       -> Need to include <stdlib.h>
+//       -> Takes number of bytes to be allocated and returns a pointer of type void
+//                      ptr = (int*) malloc(5 * sizeof(int));            int* is used to typecast the void pointer 
+//       -> if we enter an amount of memory that the system cant afford, it will return null 
+//   -> calloc() :
+//       -> continuous allocation
+//   -> free() :
+//       ->
+//   -> realloc() :
+//       -> re-allocation
+
+
+
+
+
+
 
 
 
@@ -355,7 +652,8 @@
 #include <stdio.h>
 int main(){
     int n; 
-
+    scanf("%d", &n);
+    printf("%d", n);                          
 }
 
 

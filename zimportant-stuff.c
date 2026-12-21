@@ -32,6 +32,16 @@
 // so it executes the if statement as it takes it to be true
 // the same happens if we do it with any number n instead of 1 
 
+// Whenever we make changes inside array in a FUNCTION, it is called by call by reference
+// so, it changes the value of the array inside the main function as well
+// this is because ARRAY IS A POINTER
+// whatever changes we make in the function, reflects in the main function as well
+// therefore, we must be careful changing values of an array in a function
+
+// in 2d arrays, you need to define the square bracket
+// arr[][] is invalid 
+// arr[][n] is valid
+
 
 
 
