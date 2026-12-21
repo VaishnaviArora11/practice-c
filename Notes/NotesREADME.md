@@ -47,17 +47,14 @@ int main(){
 
 ### VARIABLES
 
-Variable is the name of a memory location which stores some data
-
-Rules for writing var :
+- Variable is the name of a memory location which stores some data
+- Rules for writing var :
 1. Case Sensitive
 2. 1st char is alphabet or '_'
 3. no comma or blank space
 4. No symbol other than '_'
-
-Should have a meaningful name
-
-Variables are mutable
+- Should have a meaningful name
+- Variables are mutable
 
 ```c
 int main(){
@@ -93,9 +90,6 @@ int main(){
    char hashtag = '#'
    ```
 
-the C language does not have strings, booleans, classes and objects being one of the oldest language
-
-we need to learn other languages for that
 
 ### Data Types sizes : (in bytes)
 
