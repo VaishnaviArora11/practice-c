@@ -1,7 +1,11 @@
-//                                                   Question 8 : 
+//                                                   Question 8 : Square Pattern
 
-// Input a number from the user 
-// 
+// Input a number n from the user 
+// Print a n x n square 
+//                 ****
+//                 ****
+//                 ****
+//                 ****
 
 
 
