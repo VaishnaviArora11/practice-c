@@ -438,7 +438,7 @@ do{
 
 you can use multiple iterations in one for loop  
 example :  
-calculating sum to number x and reverse print from x to 0 : 
+calculating sum to nsumber x and reverse print from x to 0 : 
 
 ```c
 int x = 3, sum = 0;
